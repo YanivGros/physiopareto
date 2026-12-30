@@ -1,0 +1,35 @@
+[project]
+name = "physiopareto"
+version = "0.1.0"
+description = "Archetypal analysis and Pareto task inference for physiological data tables"
+readme = "README.md"
+authors = [
+    { name = "Yaniv Grosskopf", email = "101043539+YanivGros@users.noreply.github.com" }
+]
+requires-python = ">=3.13"
+dependencies = [
+    "joblib>=1.6.0",
+    "matplotlib>=3.11.2",
+    "numpy>=2.5.5",
+    "pandas>=3.1.2",
+    "scipy>=1.18.1",
+    "tqdm>=4.70.1",
+]
+
+[project.optional-dependencies]
+gui = [
+    "plotly>=6",
+    "streamlit>=1.68",
+]
+
+[project.scripts]
+physiopareto-gui = "physiopareto.gui.__main__:main"
+
+[build-system]
+requires = ["uv_build>=0.13.13,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "ruff>=0.17.6",
+]
